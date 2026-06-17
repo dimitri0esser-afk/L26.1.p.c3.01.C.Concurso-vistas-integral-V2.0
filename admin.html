@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Aspirantes - Panel Empresarial</title>
+  <style>
+    /* Estilos base simulando el teléfono móvil de la imagen */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    section {
+      background: #ffffff;
+      border: 1px solid #000;
+      padding: 15px;
+      width: 100%;
+      max-width: 360px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 18px;
+      text-align: center;
+      margin: 0 0 15px 0;
+      line-height: 1.3;
+    }
+
+    /* Bloques de Formulario */
+    .panel-box {
+      border: 1px solid #000;
+      margin-bottom: 12px;
+      padding: 12px 10px 8px 10px;
+      position: relative;
+    }
+
+    .box-title {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #fff;
+      padding: 0 4px;
+      font-size: 13px;
+    }
+
+    /* Formulario de Entrada para el MVC */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-group input {
+      padding: 3px;
+      font-size: 13px;
+      border: 1px solid #999;
+    }
+
+    /* Estilos de los reportes en lista simulando la imagen */
+    ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      list-style-type: initial;
+    }
+    
+    .listado-ci li {
+      list-style-type: none;
+    }
+
+    .btn-panel {
+      background-color: #e0e0e0;
+      border: 1px solid #a6a6a6;
+      padding: 5px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .btn-small {
+      padding: 1px 6px;
+      font-size: 11px;
+    }
+
+    /* Contenedor estático para estadísticas */
+    .estadisticas-texto {
+      font-size: 13px;
+      margin: 3px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="concurso">
+    <h1>Gestión de Aspirantes -<br>Panel Empresarial</h1>
+
+    <div class="panel-box">
+      <span class="box-title">Encabezado de Empresa</span>
+      <div style="font-size: 14px; font-weight: bold; padding: 4px 0;">
+        [Global Innovators Corp.]
+      </div>
+    </div>
+
+    <div class="panel-box" style="border-style: dashed;">
+      <span class="box-title" style="color: #555;">[Ingreso de Datos]</span>
+      <div class="input-group">
+        <label>
+          Cédula: 
+          <div style="display: flex; gap: 4px;">
+            <input type="number" id="concurso_inCedula" style="width: 80px;">
+            <button id="concurso_btBuscar" class="btn-panel btn-small">Buscar</button>
+          </div>
+        </label>
+        <label>Nombre: <input type="text" id="concurso_inNombre" style="width: 140px;"></label>
+        <label>Calif. Final (CO-6): <input type="number" id="concurso_inCalificacion20" min="0" max="20" style="width: 50px;"></label>
+        <label>Nota Escrita (CO-8): <input type="number" id="concurso_inNotaEscrita" style="width: 50px;"></label>
+        <label>Nota Oral (CO-8): <input type="number" id="concurso_inNotaOral" style="width: 50px;"></label>
+        <input type="hidden" id="concurso_inEstatus">
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button id="concurso_btCancelar" class="btn-panel" style="padding: 2px 10px;">Cancelar</button>
+        <button id="concurso_btEnviar" class="btn-panel" style="padding: 2px 10px;">Procesar</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <span class="box-title">Estadísticas de la Jornada ---------------</span>
+      <div class="estadisticas-texto">Porcentaje Aprobados: <span id="concurso_lblPorcentaje" style="font-weight: bold;">0%</span></div>
+      <div class="estadisticas-texto">Calificación Más Baja: <span id="concurso_lblNotaMin" style="font-weight: bold;">0</span></div>
+      <div class="estadisticas-texto">Calificación Más Alta: <span id="concurso_lblNotaMax" style="font-weight: bold;">0</span></div>
+    </div>
+
+    <div class="panel-box">
+      <span class="box-title">Listado de Aspirantes ------------------</span>
+      <ul class="listado-ci" id="concurso_lstAspirantes">
+        <li>+ CI: 10101010 - Juan Pérez</li>
+        <li>+ CI: 20202020 - María Gómez</li>
+        <li>+ CI: 30303030 - Pedro Martínez</li>
+        <li>+ CI: 40404040 - Sofía Vargas</li>
+      </ul>
+    </div>
+
+    <div class="panel-box">
+      <span class="box-title">Formato CO-6 (Calif. Final) ------------</span>
+      <ul id="concurso_lstCO6">
+        <li>Juan Pérez - Calif. Final: 18/20</li>
+        <li>María Gómez - Calif. Final: 19/20</li>
+        <li>Pedro Martínez - Calif. Final: 17/20</li>
+      </ul>
+    </div>
+
+    <div class="panel-box">
+      <span class="box-title">Formato CO-7 (A) (10% Calif.) ---------</span>
+      <ul id="concurso_lstCO7">
+        <li>Juan Pérez - Calif: 18/20, : 1.8</li>
+        <li>María Gómez - Calif: 19/20,: 1.9</li>
+        <li>Pedro Martínez - Calif: 17/20, : 1.7</li>
+      </ul>
+    </div>
+
+    <div class="panel-box">
+      <span class="box-title">**Formato CO-8--------------------------</span>
+      <ul id="concurso_lstCO8">
+        <li>Juan Pérez - Escrito: 16, Oral: 17, 60%: 19.8</li>
+        <li>María Gómez - Escrito: 18, Oral: 19, 60%: 22.2</li>
+        <li>Pedro Martínez - Escrito: 15, Oral: 16, 60%: 18.6</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <button id="concurso_btRecargar" class="btn-panel">[Recargar Panel]</button>
+    </div>
+  </section>
+
+  <script type="module">
+    import Cl_mConcursos from "./dist/models/Cl_mConcursos.js";
+    import Cl_vConcurso from "./dist/views/Cl_vConcurso.js";
+    import Cl_cConcurso from "./dist/controllers/Cl_cConcurso.js";
+
+    const modeloConcursos = new Cl_mConcursos();
+    const vistaConcurso = new Cl_vConcurso();
+    
+    // Inyectamos tanto la vista como el modelo requeridos por el constructor modificado
+    new Cl_cConcurso(vistaConcurso, modeloConcursos);
+  </script>
+</body>
+
+</html>
